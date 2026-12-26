@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "SCD Type 2 conformed customer dimension with masked/hashed PII."
+    columns:
+      - name: customer_sk
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: loyalty_tier
+        tests:
+          - accepted_values:
+              values: ["Bronze", "Silver", "Gold", "Platinum"]
+  - name: stg_orders
+    description: "Deduplicated Silver order headers."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["completed", "cancelled", "returned", "pending"]

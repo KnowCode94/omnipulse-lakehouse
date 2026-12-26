@@ -1,0 +1,60 @@
+dataset: payments
+version: "1.2.0"
+owner: fintech-payments-team@omnipulse.io
+domain: finance
+description: Multi-currency payment captures, refunds, and chargebacks.
+primary_key:
+  - payment_id
+watermark_column: payment_timestamp
+sla:
+  freshness_hours: 48
+  max_null_rate_pct: 0.5
+  min_row_count: 50
+allow_extra_columns: false
+columns:
+  payment_id:
+    type: string
+    nullable: false
+    pattern: "^PAY-[0-9]+$"
+    pii: false
+  order_id:
+    type: string
+    nullable: false
+    pattern: "^ORD-[0-9]+$"
+    pii: false
+  payment_timestamp:
+    type: timestamp
+    nullable: false
+    pii: false
+  payment_method:
+    type: string
+    nullable: false
+    accepted_values: ["credit_card", "debit_card", "paypal", "apple_pay", "upi", "bank_transfer"]
+    pii: false
+  payment_type:
+    type: string
+    nullable: false
+    accepted_values: ["charge", "refund", "chargeback"]
+    pii: false
+  currency:
+    type: string
+    nullable: false
+    accepted_values: ["USD", "EUR", "GBP", "INR"]
+    pii: false
+  amount_local:
+    type: float
+    nullable: false
+    min: 0.01
+    max: 15000000.0  # Accommodates multi-unit orders in INR / local currencies
+    pii: false
+  processing_fee_local:
+    type: float
+    nullable: false
+    min: 0.0
+    max: 500000.0
+    pii: false
+  payment_status:
+    type: string
+    nullable: false
+    accepted_values: ["settled", "pending", "failed"]
+    pii: false

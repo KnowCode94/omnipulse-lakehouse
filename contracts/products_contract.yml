@@ -1,0 +1,56 @@
+dataset: products
+version: "1.0.0"
+owner: merchandising-team@omnipulse.io
+domain: catalog
+description: Product catalog snapshot with category hierarchy and unit cost.
+primary_key:
+  - product_id
+watermark_column: updated_at
+sla:
+  freshness_hours: 168
+  max_null_rate_pct: 0.5
+  min_row_count: 10
+allow_extra_columns: false
+columns:
+  product_id:
+    type: string
+    nullable: false
+    pattern: "^PROD-[0-9]+$"
+    pii: false
+  product_name:
+    type: string
+    nullable: false
+    pii: false
+  category:
+    type: string
+    nullable: false
+    accepted_values: ["Electronics", "Home & Living", "Apparel", "Health & Wellness", "SaaS Add-ons", "Accessories"]
+    pii: false
+  subcategory:
+    type: string
+    nullable: false
+    pii: false
+  brand:
+    type: string
+    nullable: false
+    pii: false
+  list_price_usd:
+    type: float
+    nullable: false
+    min: 1.0
+    max: 10000.0
+    pii: false
+  unit_cost_usd:
+    type: float
+    nullable: false
+    min: 0.5
+    max: 9000.0
+    pii: false
+  is_active:
+    type: bool
+    nullable: false
+    pii: false
+  updated_at:
+    type: timestamp
+    nullable: false
+    pii: false

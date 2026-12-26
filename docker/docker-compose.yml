@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  omnipulse-pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: omnipulse-pipeline
+    environment:
+      - OMNIPULSE_PII_SALT=${OMNIPULSE_PII_SALT:-local-docker-dev-salt}
+    volumes:
+      - ../data:/app/data
+      - ../warehouse:/app/warehouse
+      - ../reports:/app/reports
+      - ../governance:/app/governance
+      - ../logs:/app/logs
+    command: ["python", "-m", "omnipulse.pipeline", "run"]
+
+  omnipulse-dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: omnipulse-dashboard
+    profiles: ["bi"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../warehouse:/app/warehouse
+      - ../reports:/app/reports
+    command: ["sh", "-c", "pip install --no-cache-dir streamlit && streamlit run dashboards/streamlit_app.py --server.address=0.0.0.0"]

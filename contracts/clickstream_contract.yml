@@ -1,0 +1,55 @@
+dataset: clickstream
+version: "1.1.0"
+owner: growth-analytics-team@omnipulse.io
+domain: product
+description: Web and mobile funnel telemetry events.
+primary_key:
+  - event_id
+watermark_column: event_timestamp
+sla:
+  freshness_hours: 48
+  max_null_rate_pct: 2.0
+  min_row_count: 100
+allow_extra_columns: true
+columns:
+  event_id:
+    type: string
+    nullable: false
+    pattern: "^EVT-[0-9]+$"
+    pii: false
+  session_id:
+    type: string
+    nullable: false
+    pii: false
+  customer_id:
+    type: string
+    nullable: true  # Anonymous browsers allowed
+    pii: false
+  event_timestamp:
+    type: timestamp
+    nullable: false
+    pii: false
+  event_type:
+    type: string
+    nullable: false
+    accepted_values: ["page_view", "product_view", "add_to_cart", "checkout_start", "purchase"]
+    pii: false
+  channel:
+    type: string
+    nullable: false
+    accepted_values: ["organic_search", "paid_social", "email", "referral", "direct", "affiliate"]
+    pii: false
+  device_type:
+    type: string
+    nullable: false
+    accepted_values: ["desktop", "mobile_web", "ios_app", "android_app"]
+    pii: false
+  product_id:
+    type: string
+    nullable: true
+    pii: false
+  ip_address:
+    type: string
+    nullable: true
+    pii: true
+    classification: SENSITIVE_PII

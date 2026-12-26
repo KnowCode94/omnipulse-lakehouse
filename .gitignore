@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local Lakehouse Runtime Data (regenerate via pipeline CLI)
+data/
+warehouse/*.db
+warehouse/*.duckdb
+warehouse/*.wal
+logs/
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Terraform local state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# dbt local artifacts
+dbt_omnipulse/target/
+dbt_omnipulse/dbt_packages/
+dbt_omnipulse/logs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

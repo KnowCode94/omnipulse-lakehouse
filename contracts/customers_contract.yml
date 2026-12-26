@@ -1,0 +1,64 @@
+dataset: customers
+version: "1.3.0"
+owner: crm-platform-team@omnipulse.io
+domain: customer
+description: Customer master & CDC history feed driving SCD Type 2 dim_customer.
+primary_key:
+  - customer_id
+  - updated_at
+watermark_column: updated_at
+sla:
+  freshness_hours: 72
+  max_null_rate_pct: 1.0
+  min_row_count: 50
+allow_extra_columns: false
+columns:
+  customer_id:
+    type: string
+    nullable: false
+    pattern: "^CUST-[0-9]+$"
+    pii: false
+  email:
+    type: string
+    nullable: false
+    pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    pii: true
+    classification: CONFIDENTIAL_PII
+  full_name:
+    type: string
+    nullable: false
+    pii: true
+    classification: CONFIDENTIAL_PII
+  phone:
+    type: string
+    nullable: true
+    pii: true
+    classification: CONFIDENTIAL_PII
+  country:
+    type: string
+    nullable: false
+    accepted_values: ["US", "GB", "DE", "FR", "IN", "CA", "AU"]
+    pii: false
+  segment:
+    type: string
+    nullable: false
+    accepted_values: ["Consumer", "SMB", "Enterprise"]
+    pii: false
+  loyalty_tier:
+    type: string
+    nullable: false
+    accepted_values: ["Bronze", "Silver", "Gold", "Platinum"]
+    pii: false
+  acquisition_channel:
+    type: string
+    nullable: false
+    accepted_values: ["organic_search", "paid_social", "email", "referral", "direct", "affiliate"]
+    pii: false
+  signup_date:
+    type: date
+    nullable: false
+    pii: false
+  updated_at:
+    type: timestamp
+    nullable: false
+    pii: false

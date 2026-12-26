@@ -1,0 +1,51 @@
+# OmniPulse Lakehouse — Central Pipeline Configuration
+project:
+  name: omnipulse-lakehouse
+  version: "1.0.0"
+  environment: local
+  owner: data-platform-engineering@omnipulse.io
+  slack_channel: "#data-eng-alerts"
+
+storage:
+  base_dir: data
+  landing_dir: data/landing
+  bronze_dir: data/bronze
+  silver_dir: data/silver
+  gold_dir: data/gold
+  quarantine_dir: data/quarantine
+  manifest_dir: data/_manifest
+  preferred_format: auto   # 'auto' uses Parquet if pyarrow is installed, else gzipped JSONL
+  warehouse_backend: auto  # 'auto' uses DuckDB if installed, else SQLite
+  sqlite_path: warehouse/omnipulse.db
+  duckdb_path: warehouse/omnipulse.duckdb
+
+outputs:
+  reports_dir: reports
+  governance_dir: governance
+  logs_dir: logs
+
+generator:
+  seed: 42
+  n_customers: 1200
+  n_products: 120
+  n_orders: 6500
+  n_clickstream_events: 24000
+  history_days: 180
+  dirty_rate: 0.025        # 2.5% deliberately injected quality defects
+  duplicate_rate: 0.02     # 2.0% deliberately injected duplicate CDC events
+  late_arrival_rate: 0.04  # 4.0% late-arriving orders (3-14 days behind event_date)
+
+governance:
+  pii_salt_env_var: OMNIPULSE_PII_SALT
+  default_dev_salt: "omnipulse-dev-salt-change-in-prod-2026"
+  retention_days_bronze: 2555  # 7 years financial compliance
+  retention_days_silver: 1095  # 3 years
+  retention_days_quarantine: 90
+
+sla:
+  freshness_max_hours: 48
+  max_quarantine_rate_pct: 10.0
+  max_volume_drop_zscore: 3.0
+  reconciliation_tolerance_usd: 0.05
+
+contracts_dir: contracts

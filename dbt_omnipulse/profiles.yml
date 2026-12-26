@@ -1,0 +1,11 @@
+omnipulse_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../warehouse/omnipulse.duckdb"
+      threads: 4
+    prod:
+      type: duckdb
+      path: "{{ env_var('OMNIPULSE_DUCKDB_PATH', '/data/omnipulse.duckdb') }}"
+      threads: 8

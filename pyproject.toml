@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnipulse-lakehouse"
+version = "1.0.0"
+description = "End-to-end production-grade Medallion Lakehouse, Data Contracts, Governance, SCD2 & BI project."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "pandas>=1.4.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+enterprise = [
+    "duckdb>=0.9.0",
+    "pyarrow>=12.0.0",
+    "plotly>=5.6.0",
+    "streamlit>=1.28.0",
+    "dbt-duckdb>=1.6.0",
+]
+dev = [
+    "pytest>=7.1.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+omnipulse = "omnipulse.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+ignore_missing_imports = true

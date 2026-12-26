@@ -1,0 +1,157 @@
+{
+  "run_id": "a744925bcb3947798139b0e72ab9c8dc",
+  "generated_at": "2026-12-26T10:55:17.461367+00:00",
+  "status": "WARN",
+  "overall_pass_rate_pct": 99.01,
+  "total_rows_in": 52816,
+  "total_rows_quarantined": 523,
+  "reconciliation": {
+    "silver_order_items_net_usd": 6290265.08,
+    "gold_fact_orders_net_usd": 6290265.08,
+    "delta_usd": 0.0,
+    "tolerance_usd": 0.05,
+    "status": "PASS",
+    "scd2_total_rows": 1587,
+    "scd2_unique_customers": 1200,
+    "scd2_customers_with_history": 387
+  },
+  "datasets": [
+    {
+      "dataset": "orders",
+      "contract_version": "1.2.0",
+      "owner": "commerce-backend-team@omnipulse.io",
+      "rows_in": 6795,
+      "rows_valid": 6630,
+      "rows_quarantined": 165,
+      "duplicates_detected": 130,
+      "pass_rate_pct": 97.57,
+      "quarantine_rate_pct": 2.43,
+      "extra_columns_drift": [
+        "checkout_experiment_v2"
+      ],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {
+        "NULL_VIOLATION": 42,
+        "BAD_TIMESTAMP": 41,
+        "INVALID_ENUM": 41,
+        "RANGE_MAX": 41
+      },
+      "status": "WARN"
+    },
+    {
+      "dataset": "order_items",
+      "contract_version": "1.1.0",
+      "owner": "commerce-backend-team@omnipulse.io",
+      "rows_in": 12008,
+      "rows_valid": 11890,
+      "rows_quarantined": 118,
+      "duplicates_detected": 0,
+      "pass_rate_pct": 99.02,
+      "quarantine_rate_pct": 0.98,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {
+        "RANGE_MIN": 118,
+        "ORPHAN_ORDER_FK": 59
+      },
+      "status": "WARN"
+    },
+    {
+      "dataset": "customers",
+      "contract_version": "1.3.0",
+      "owner": "crm-platform-team@omnipulse.io",
+      "rows_in": 1653,
+      "rows_valid": 1633,
+      "rows_quarantined": 20,
+      "duplicates_detected": 32,
+      "pass_rate_pct": 98.79,
+      "quarantine_rate_pct": 1.21,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {
+        "REGEX_MISMATCH": 10,
+        "INVALID_ENUM": 10
+      },
+      "status": "WARN"
+    },
+    {
+      "dataset": "products",
+      "contract_version": "1.0.0",
+      "owner": "merchandising-team@omnipulse.io",
+      "rows_in": 120,
+      "rows_valid": 120,
+      "rows_quarantined": 0,
+      "duplicates_detected": 0,
+      "pass_rate_pct": 100.0,
+      "quarantine_rate_pct": 0.0,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "payments",
+      "contract_version": "1.2.0",
+      "owner": "fintech-payments-team@omnipulse.io",
+      "rows_in": 6787,
+      "rows_valid": 6720,
+      "rows_quarantined": 67,
+      "duplicates_detected": 131,
+      "pass_rate_pct": 99.01,
+      "quarantine_rate_pct": 0.99,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {
+        "INVALID_ENUM": 33,
+        "RANGE_MIN": 34
+      },
+      "status": "WARN"
+    },
+    {
+      "dataset": "clickstream",
+      "contract_version": "1.1.0",
+      "owner": "growth-analytics-team@omnipulse.io",
+      "rows_in": 24633,
+      "rows_valid": 24480,
+      "rows_quarantined": 153,
+      "duplicates_detected": 480,
+      "pass_rate_pct": 99.38,
+      "quarantine_rate_pct": 0.62,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {
+        "INVALID_ENUM": 153
+      },
+      "status": "WARN"
+    },
+    {
+      "dataset": "fx_rates",
+      "contract_version": "1.0.0",
+      "owner": "treasury-data-team@omnipulse.io",
+      "rows_in": 820,
+      "rows_valid": 820,
+      "rows_quarantined": 0,
+      "duplicates_detected": 0,
+      "pass_rate_pct": 100.0,
+      "quarantine_rate_pct": 0.0,
+      "extra_columns_drift": [],
+      "missing_required_columns": [],
+      "freshness_hours": 0.0,
+      "freshness_sla_met": true,
+      "rule_failures": {},
+      "status": "PASS"
+    }
+  ]
+}

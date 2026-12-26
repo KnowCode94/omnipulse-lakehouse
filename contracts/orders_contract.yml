@@ -1,0 +1,67 @@
+dataset: orders
+version: "1.2.0"
+owner: commerce-backend-team@omnipulse.io
+domain: commerce
+description: Order header records emitted by the checkout service and CDC stream.
+primary_key:
+  - order_id
+watermark_column: updated_at
+sla:
+  freshness_hours: 48
+  max_null_rate_pct: 2.0
+  min_row_count: 100
+allow_extra_columns: true  # Captured as schema drift warning in Bronze->Silver
+columns:
+  order_id:
+    type: string
+    nullable: false
+    pattern: "^ORD-[0-9]+$"
+    pii: false
+  customer_id:
+    type: string
+    nullable: false
+    pattern: "^CUST-[0-9]+$"
+    pii: false
+  order_timestamp:
+    type: timestamp
+    nullable: false
+    pii: false
+  updated_at:
+    type: timestamp
+    nullable: false
+    pii: false
+  status:
+    type: string
+    nullable: false
+    accepted_values: ["completed", "cancelled", "returned", "pending"]
+    pii: false
+  channel:
+    type: string
+    nullable: false
+    accepted_values: ["organic_search", "paid_social", "email", "referral", "direct", "affiliate"]
+    pii: false
+  currency:
+    type: string
+    nullable: false
+    accepted_values: ["USD", "EUR", "GBP", "INR"]
+    pii: false
+  shipping_country:
+    type: string
+    nullable: false
+    accepted_values: ["US", "GB", "DE", "FR", "IN", "CA", "AU"]
+    pii: false
+  device_type:
+    type: string
+    nullable: false
+    accepted_values: ["desktop", "mobile_web", "ios_app", "android_app"]
+    pii: false
+  promo_code:
+    type: string
+    nullable: true
+    pii: false
+  discount_pct:
+    type: float
+    nullable: false
+    min: 0.0
+    max: 60.0
+    pii: false

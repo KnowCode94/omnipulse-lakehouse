@@ -1,0 +1,30 @@
+dataset: fx_rates
+version: "1.0.0"
+owner: treasury-data-team@omnipulse.io
+domain: finance
+description: Daily FX conversion rates to USD for financial reporting reconciliation.
+primary_key:
+  - rate_date
+  - currency
+watermark_column: rate_date
+sla:
+  freshness_hours: 72
+  max_null_rate_pct: 0.0
+  min_row_count: 4
+allow_extra_columns: false
+columns:
+  rate_date:
+    type: date
+    nullable: false
+    pii: false
+  currency:
+    type: string
+    nullable: false
+    accepted_values: ["USD", "EUR", "GBP", "INR"]
+    pii: false
+  rate_to_usd:
+    type: float
+    nullable: false
+    min: 0.001
+    max: 5.0
+    pii: false
